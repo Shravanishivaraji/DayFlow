@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a0f" />
+    <meta name="description" content="Dayflow is a calm daily routine and task manager with intelligent time blocking." />
+    <title>Dayflow — Daily Routine Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <dialog id="settingsDialog" class="settings-dialog">
+      <form method="dialog" id="settingsForm" class="settings-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">Workspace setup</p>
+            <h2>Shape your day</h2>
+          </div>
+          <button value="cancel" class="icon-button" aria-label="Close settings">×</button>
+        </div>
+        <div class="settings-grid">
+          <label>Day starts<input name="dayStart" type="time" required /></label>
+          <label>Day ends<input name="dayEnd" type="time" required /></label>
+          <label>Peak energy starts<input name="peakStart" type="time" required /></label>
+          <label>Peak energy ends<input name="peakEnd" type="time" required /></label>
+        </div>
+        <div class="habit-editor">
+          <div class="section-heading compact"><span><span class="eyebrow">Locked anchors</span><strong>Daily habits</strong></span><span class="muted">drag the day into shape</span></div>
+          <div id="habitSettings" class="habit-settings"></div>
+        </div>
+        <div class="dialog-actions">
+          <button value="cancel" class="button secondary">Cancel</button>
+          <button value="save" class="button primary">Save settings</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
